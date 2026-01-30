@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 基础样式 */
+@layer base {
+  body {
+    @apply bg-bg-primary text-text-primary font-sans;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* 选中文本颜色 */
+  ::selection {
+    @apply bg-accent/30 text-text-primary;
+  }
+}
+
+/* 滚动条美化 */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #30363d transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #30363d;
+    border-radius: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: #484f58;
+  }
+}
+
+/* 预览区 Markdown 样式 */
+@layer components {
+  .preview-content {
+    @apply text-text-primary;
+  }
+
+  .preview-content h1 {
+    @apply text-3xl font-bold text-accent mt-0 mb-6 pb-3 border-b border-border;
+  }
+
+  .preview-content h2 {
+    @apply text-2xl font-bold text-accent mt-8 mb-4;
+  }
+
+  .preview-content h3 {
+    @apply text-xl font-semibold text-accent mt-6 mb-3;
+  }
+
+  .preview-content h4,
+  .preview-content h5,
+  .preview-content h6 {
+    @apply text-lg font-semibold text-text-primary mt-4 mb-2;
+  }
+
+  .preview-content p {
+    @apply text-text-secondary leading-7 my-4;
+  }
+
+  .preview-content a {
+    @apply text-accent underline hover:text-accent-hover;
+  }
+
+  .preview-content ul,
+  .preview-content ol {
+    @apply my-4 pl-6 text-text-secondary;
+  }
+
+  .preview-content ul {
+    @apply list-disc;
+  }
+
+  .preview-content ol {
+    @apply list-decimal;
+  }
+
+  .preview-content li {
+    @apply my-2 leading-7;
+  }
+
+  .preview-content li strong {
+    @apply text-text-primary;
+  }
+
+  .preview-content blockquote {
+    @apply border-l-4 border-accent pl-4 my-4 text-text-muted italic bg-bg-tertiary/50 py-2 rounded-r;
+  }
+
+  .preview-content hr {
+    @apply my-8 border-border;
+  }
+
+  .preview-content table {
+    @apply w-full my-4 border-collapse;
+  }
+
+  .preview-content th,
+  .preview-content td {
+    @apply border border-border px-4 py-2 text-left;
+  }
+
+  .preview-content th {
+    @apply bg-bg-tertiary font-semibold text-text-primary;
+  }
+
+  .preview-content td {
+    @apply text-text-secondary;
+  }
+
+  .preview-content img {
+    @apply max-w-full h-auto rounded-md my-4;
+  }
+
+  .preview-content strong {
+    @apply font-semibold text-text-primary;
+  }
+
+  .preview-content em {
+    @apply italic;
+  }
+
+  /* 内联代码 */
+  .preview-content code:not(pre code) {
+    @apply text-accent bg-bg-tertiary px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+  
+  .preview-content {
+    @apply text-black;
+  }
+  
+  .preview-content h1,
+  .preview-content h2,
+  .preview-content h3 {
+    @apply text-black;
+  }
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-in {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.zoom-in-95 {
+  animation-name: zoomIn;
+}
